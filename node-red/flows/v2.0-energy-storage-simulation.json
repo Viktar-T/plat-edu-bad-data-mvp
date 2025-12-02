@@ -247,7 +247,7 @@
     "influxdbVersion": "2.0",
     "url": "http://influxdb:8086",
     "rejectUnauthorized": false,
-    "token": "renewable_energy_admin_token_123",
+    "token": "simple_token_12345678901234567890123456789012",
     "organization": "renewable_energy_org",
     "bucket": "renewable_energy"
   }
