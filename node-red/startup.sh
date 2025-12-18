@@ -1,4 +1,4 @@
-#!/bin/bash
+﻿#!/bin/bash
 
 # Node-RED Startup Script for Renewable Energy IoT Monitoring System
 # This script ensures proper setup and starts Node-RED with all dependencies
@@ -312,3 +312,4 @@ fi
 # Start Node-RED
 echo "🚀 Starting Node-RED..."
 exec npm start
+
