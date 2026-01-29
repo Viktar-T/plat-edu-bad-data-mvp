@@ -7,8 +7,7 @@ import { AppBar, Box, Container, Menu, MenuItem, Toolbar, Typography } from "@mu
 function Header({tabs}) {
     return (
         <div className="header">
-
-            <div className="header-left">
+            {/* <div className="header-left">
                 <div className="logos">
                     <a href="https://oze.zut.edu.pl/" target="_blank" className="logo-link" rel="noopener noreferrer">
                         <img src={`${import.meta.env.BASE_URL}kioze-logo.png`} alt="Katedra Inżynierii Odnawialnych Źródeł Energii" className="header-logo" />
@@ -22,20 +21,15 @@ function Header({tabs}) {
             </div>
             <nav>
                 {tabs.map((tab, key) => (<NavLink key={key} className={({ isActive }) => (isActive ? "active-link" : "")} to={tab.path}>{tab.label}</NavLink>))}
-            </nav>
+            </nav> */}
             <AppBar>
-                <Container maxWidth='lg'>
+                <Container maxWidth='xl'>
                     <Toolbar disableGutters>
                         <Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' } }}>
                             <Menu open='true' id="menuappbar" sx={{ display: { xs: 'block', md: 'none' } }}>
                                 {tabs.map((tab, key) => (
-                                    
-                                <MenuItem key={tab.path}>
-                                    <Typography sx={{ textAlign: 'center' }}>
-                                        {/* <NavLink key={key} className={({ isActive }) => (isActive ? "active-link" : "")} to={tab.path}>{tab.label}</NavLink> */}
-                                        {tab.label}
-                                    </Typography>
-                                </MenuItem>))}
+                                    <NavLink key={key} className={({ isActive }) => (isActive ? "active-link" : "")} to={tab.path}>{tab.label}</NavLink>
+                                ))}
                             </Menu>
                         </Box>
                     </Toolbar>
