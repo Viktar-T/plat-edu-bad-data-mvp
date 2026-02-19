@@ -1,128 +1,122 @@
 import { NavLink } from "react-router-dom"
-import "../styles/Header.scss"
-import { DarkModeToggle } from "./DarkModeToggle"
-import { AppBar, Box, Button, Container, Toolbar, Stack, Typography } from "@mui/material"
+import { AppBar, Box, Button, Container, Toolbar, Stack, Typography, Switch, styled } from "@mui/material"
+import { useColorScheme } from "./useColorScheme";
 
+const MaterialUISwitch = styled(Switch)(({ theme }) => ({
+    width: 62,
+    height: 34,
+    padding: 7,
+    '& .MuiSwitch-switchBase': {
+      margin: 1,
+      padding: 0,
+      transform: 'translateX(6px)',
+      '&.Mui-checked': {
+        color: '#fff',
+        transform: 'translateX(22px)',
+        '& .MuiSwitch-thumb:before': {
+          backgroundImage: `url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" height="20" width="20" viewBox="0 0 20 20"><path fill="${encodeURIComponent(
+            '#fff',
+          )}" d="M4.2 2.5l-.7 1.8-1.8.7 1.8.7.7 1.8.6-1.8L6.7 5l-1.9-.7-.6-1.8zm15 8.3a6.7 6.7 0 11-6.6-6.6 5.8 5.8 0 006.6 6.6z"/></svg>')`,
+        },
+        '& + .MuiSwitch-track': {
+          opacity: 1,
+          backgroundColor: '#aab4be',
+          ...theme.applyStyles('dark', {
+            backgroundColor: '#8796A5',
+          }),
+        },
+      },
+    },
+    '& .MuiSwitch-thumb': {
+      backgroundColor: '#001e3c',
+      width: 32,
+      height: 32,
+      '&::before': {
+        content: "''",
+        position: 'absolute',
+        width: '100%',
+        height: '100%',
+        left: 0,
+        top: 0,
+        backgroundRepeat: 'no-repeat',
+        backgroundPosition: 'center',
+        backgroundImage: `url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" height="20" width="20" viewBox="0 0 20 20"><path fill="${encodeURIComponent(
+          '#fff',
+        )}" d="M9.305 1.667V3.75h1.389V1.667h-1.39zm-4.707 1.95l-.982.982L5.09 6.072l.982-.982-1.473-1.473zm10.802 0L13.927 5.09l.982.982 1.473-1.473-.982-.982zM10 5.139a4.872 4.872 0 00-4.862 4.86A4.872 4.872 0 0010 14.862 4.872 4.872 0 0014.86 10 4.872 4.872 0 0010 5.139zm0 1.389A3.462 3.462 0 0113.471 10a3.462 3.462 0 01-3.473 3.472A3.462 3.462 0 016.527 10 3.462 3.462 0 0110 6.528zM1.665 9.305v1.39h2.083v-1.39H1.666zm14.583 0v1.39h2.084v-1.39h-2.084zM5.09 13.928L3.616 15.4l.982.982 1.473-1.473-.982-.982zm9.82 0l-.982.982 1.473 1.473.982-.982-1.473-1.473zM9.305 16.25v2.083h1.389V16.25h-1.39z"/></svg>')`,
+      },
+      ...theme.applyStyles('dark', {
+        backgroundColor: '#003892',
+      }),
+    },
+    '& .MuiSwitch-track': {
+      opacity: 1,
+      backgroundColor: '#aab4be',
+      borderRadius: 20 / 2,
+      ...theme.applyStyles('dark', {
+        backgroundColor: '#8796A5',
+      }),
+    },
+  }));
 
 function Header({tabs}) {
+    const { isDark, setIsDark } = useColorScheme();
     return (
-        <div className="header">
-            {/* <div className="header-left">
-                <div className="logos">
-                    <a href="https://oze.zut.edu.pl/" target="_blank" className="logo-link" rel="noopener noreferrer">
-                        <img src={`${import.meta.env.BASE_URL}kioze-logo.png`} alt="Katedra Inżynierii Odnawialnych Źródeł Energii" className="header-logo" />
-                    </a>
-                </div>
-                <div className="name">
-                    <div className="siteName">IoT Platforma Edu-Badawcza</div>
-                    <div className="school">Katedra Inżynierii Odnawialnych Źródeł Energii</div>
-                    <div className="school">Technikum Łączności i Multimediów Cyfrowych w Szczecinie</div>
-                </div>
-            </div>
-            <nav>
-                {tabs.map((tab, key) => (<NavLink key={key} className={({ isActive }) => (isActive ? "active-link" : "")} to={tab.path}>{tab.label}</NavLink>))}
-            </nav> */}
-            {/* <AppBar>
-                <Container maxWidth='xl'>
-                    <Toolbar disableGutters>
-                        <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' }, backgroundColor:  "black" }}>
-                            <Button variant="outlined" bol>Outlined</Button>
-                            {tabs.map((tab, key) => (
-                                <Button>
-                                    <NavLink key={key} to={tab.path}>{tab.label}</NavLink>
-                                </Button>
-                            ))}
-                        </Box>
-                    </Toolbar>
-                </Container>
-            </AppBar> */}
-            ;
+          <AppBar position="static" color="default" elevation={2} style={{height: "8lvh", width: "100%", backgroundColor: 'var(--background-color2)'}}>
+            <Container maxWidth="xl">
+              <Toolbar disableGutters sx={{ minHeight: 80 }}>
+                <Box sx={{ display: "flex", alignItems: "center", mr: 4 }}>
+                  <Box component="a" href="https://oze.zut.edu.pl/" target="_blank" rel="noopener noreferrer" sx={{ display: "flex", alignItems: "center", mr: 2 }} >
+                    <Box component="img" src={`${import.meta.env.BASE_URL}kioze-logo.png`} alt="Katedra Inżynierii Odnawialnych Źródeł Energii" sx={{ height: 56 }}/>
+                  </Box>
+                  <Stack spacing={0.3}>
+                    <Typography variant="subtitle1" fontWeight={600}>IoT Platforma Edu-Badawcza</Typography>
+                    <Typography variant="body2" color="text.secondary">Katedra Inżynierii Odnawialnych Źródeł Energii</Typography>
+                    <Typography variant="body2" color="text.secondary">Technikum Łączności i Multimediów Cyfrowych w Szczecinie</Typography>
+                  </Stack>
+                </Box>
 
-<AppBar position="static" color="default" elevation={2}>
-  <Container maxWidth="xl">
-    <Toolbar disableGutters sx={{ minHeight: 80 }}>
-      
-      {/* LEWA STRONA – logo + nazwy */}
-      <Box sx={{ display: "flex", alignItems: "center", mr: 4 }}>
-        <Box
-          component="a"
-          href="https://oze.zut.edu.pl/"
-          target="_blank"
-          rel="noopener noreferrer"
-          sx={{ display: "flex", alignItems: "center", mr: 2 }}
-        >
-          <Box
-            component="img"
-            src={`${import.meta.env.BASE_URL}kioze-logo.png`}
-            alt="Katedra Inżynierii Odnawialnych Źródeł Energii"
-            sx={{ height: 56 }}
-          />
-        </Box>
+                <Box sx={{ flexGrow: 1, display: "flex", justifyContent: "flex-end", gap: 1 }}>
+                  {tabs.map((tab, key) => (
+                    <Button
+                      key={key}
+                      component={NavLink}
+                      to={tab.path}
+                      aria-label={tab.label}
+                      sx={{
+                        px: 3,
+                        py: 1.2,
+                        fontWeight: 500,
+                        textTransform: "none",
+                        borderRadius: 2,
+                        color: "text.primary",
 
-        <Stack spacing={0.3}>
-          <Typography variant="subtitle1" fontWeight={600}>
-            IoT Platforma Edu-Badawcza
-          </Typography>
-          <Typography variant="body2" color="text.secondary">
-            Katedra Inżynierii Odnawialnych Źródeł Energii
-          </Typography>
-          <Typography variant="body2" color="text.secondary">
-            Technikum Łączności i Multimediów Cyfrowych w Szczecinie
-          </Typography>
-        </Stack>
-      </Box>
+                        "&.active": {
+                          backgroundColor: "primary.main",
+                          color: "primary.contrastText",
+                        },
 
-      {/* PRAWA STRONA – nawigacja */}
-      <Box sx={{ flexGrow: 1, display: "flex", justifyContent: "flex-end", gap: 1 }}>
-        {tabs.map((tab, key) => (
-          <Button
-            key={key}
-            component={NavLink}
-            to={tab.path}
-            aria-label={tab.label}
-            sx={{
-              px: 3,
-              py: 1.2,
-              fontWeight: 500,
-              textTransform: "none",
-              borderRadius: 2,
-              color: "text.primary",
+                        "&:hover": {
+                          backgroundColor: "primary.light",
+                        },
 
-              "&.active": {
-                backgroundColor: "primary.main",
-                color: "primary.contrastText",
-              },
-
-              "&:hover": {
-                backgroundColor: "primary.light",
-              },
-
-              "&:focus-visible": {
-                outline: "3px solid",
-                outlineColor: "primary.main",
-                outlineOffset: "2px",
-              },
-            }}
-          >
-            {tab.label}
-          </Button>
-        ))}
-      </Box>
-    </Toolbar>
-  </Container>
-</AppBar>
-            {/* <div className="header-right">
-                <div className="pge-funding">
-                    <h2 className="funding-text">Projekt dofinansowany przez Fundację PGE</h2>
-                    <a href="https://fundacjapge.pl/" target="_blank" className="logo-link" rel="noopener noreferrer">
-                        <img src={`${import.meta.env.BASE_URL}pge-fundacja.png`} alt="PGE Fundacja" className="header-logo" />
-                    </a>
-                </div>
-                <div className="toggle">
-                    <DarkModeToggle />
-                </div>
-            </div> */}
-        </div>
+                        "&:focus-visible": {
+                          outline: "3px solid",
+                          outlineColor: "primary.main",
+                          outlineOffset: "2px",
+                        },
+                      }}
+                    >
+                      {tab.label}
+                    </Button>
+                  ))}
+                </Box>
+                <MaterialUISwitch sx={{ m: 1 }} 
+                    checked={isDark}
+                    onChange={setIsDark}
+                />
+              </Toolbar>
+            </Container>
+          </AppBar>
     )
 }
 
