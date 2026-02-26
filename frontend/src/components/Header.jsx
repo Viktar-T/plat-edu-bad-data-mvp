@@ -61,8 +61,8 @@ const MaterialUISwitch = styled(Switch)(({ theme }) => ({
 function Header({tabs}) {
     const { isDark, setIsDark } = useColorScheme();
     return (
-          <AppBar position="static" color="default" elevation={2} style={{height: "8lvh", width: "100%", backgroundColor: 'var(--background-color2)'}}>
-            <Container maxWidth="xl">
+          <AppBar position="sticky" color="default" elevation={2} style={{height: "8lvh", width: "100%", backgroundColor: 'var(--background-color2)'}}>
+            <Container maxWidth="l">
               <Toolbar disableGutters sx={{ minHeight: 80 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mr: 4 }}>
                   <Box component="a" href="https://oze.zut.edu.pl/" target="_blank" rel="noopener noreferrer" sx={{ display: "flex", alignItems: "center", mr: 2 }} >
@@ -112,7 +112,10 @@ function Header({tabs}) {
                 </Box>
                 <MaterialUISwitch sx={{ m: 1 }} 
                     checked={isDark}
-                    onChange={setIsDark}
+                    // MaterialUISwitch (czyli Switch z MUI) wywołuje -> onChange(event, checked)
+                    // Czyli dajac onChange={setIsDark} React robi -> setIsDark(event, checked)
+                    // A setIsDark przyjmuje tylko pierwszy argument, więc do stanu trafia event, nie boolean.
+                    onChange={(e, checked) => setIsDark(checked)}
                 />
               </Toolbar>
             </Container>
