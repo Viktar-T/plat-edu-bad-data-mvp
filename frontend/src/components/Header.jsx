@@ -61,7 +61,7 @@ const MaterialUISwitch = styled(Switch)(({ theme }) => ({
 function Header({tabs}) {
     const { isDark, setIsDark } = useColorScheme();
     return (
-          <AppBar position="sticky" color="default" elevation={2} style={{height: "8lvh", width: "100%", backgroundColor: 'var(--background-color2)'}}>
+          <AppBar position="sticky" color="default" elevation={2} style={{ width: "100%", backgroundColor: 'var(--background-color2)'}}>
             <Container maxWidth="l">
               <Toolbar disableGutters sx={{ minHeight: 80 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mr: 4 }}>
