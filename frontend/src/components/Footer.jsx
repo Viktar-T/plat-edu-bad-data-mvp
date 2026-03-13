@@ -10,16 +10,16 @@ const Footer = () => {
     <Box
       component="footer"
       sx={{
-        bgcolor: 'primary.main',
         color: 'white',
-        py: 4,
+        py: 2,
         mt: 'auto',
-        borderTop: '4px solid',
-        borderColor: 'secondary.main'
+        border: "none",
+        borderTop: '2px dashed',
+        borderColor: 'rgb(50,50,50,0.5)'
       }}
     >
-      <Container maxWidth="lg">
-        <Grid container spacing={4}>
+      <Container maxWidth="xl">
+        <Grid container spacing={4} sx={{justifyContent: "space-between"}}>
           
           {/* Kolumna 1: Urządzenia OZE (Podstrony) */}
           <Grid item xs={12} sm={4}>
@@ -40,8 +40,8 @@ const Footer = () => {
               <Language fontSize="small" /> Współpraca
             </Typography>
             <Box component="nav" sx={{ display: 'flex', flexDirection: 'column' }}>
-              <Link href="https://example.edu.pl" target="_blank" color="inherit" underline="hover">Politechnika Partnerska</Link>
-              <Link href="https://oze-instytut.pl" target="_blank" color="inherit" underline="hover">Instytut Energetyki Odnawialnej</Link>
+              <Link href="https://wksir.zut.edu.pl/struktura-wydzialu/katedra-inzynierii-odnawialnych-zrodel-energii.html" target="_blank" color="inherit" underline="hover">Katedra Inżynierii Odnawialnych Źródeł Energii</Link>
+              <Link href="https://tlimc.szczecin.pl" target="_blank" color="inherit" underline="hover">Technikum Łączności i Multimediów Cyfrowych w Szczecinie</Link>
               <Link href="https://ministerstwo.pl" target="_blank" color="inherit" underline="hover">Ministerstwo Klimatu i Środowiska</Link>
             </Box>
           </Grid>
@@ -62,7 +62,7 @@ const Footer = () => {
           </Grid>
         </Grid>
 
-        <Divider sx={{ my: 3, bgcolor: 'rgba(255,255,255,0.2)' }} />
+        <Divider sx={{ my: 1, bgcolor: 'rgba(255,255,255,0.2)' }} />
 
         {/* Prawa autorskie */}
         <Typography variant="body2" align="center" sx={{ opacity: 0.7 }}>
