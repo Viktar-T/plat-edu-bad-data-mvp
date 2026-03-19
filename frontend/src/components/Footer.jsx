@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Box, Container, Grid, Typography, Link, Divider, Button, Slide, Paper, IconButton } from '@mui/material';
 import { LocationOn, Science, Language } from '@mui/icons-material';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
+import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 
 const Footer = () => {
   const [open, setOpen] = useState(true);
@@ -13,16 +15,44 @@ const Footer = () => {
     <Box
       component="footer"
       sx={{
+        backgroundColor: 'lightgray',
         color: "rgb(67,67,67)",
-        py: 2,
+        py: open ? 2 : 0,
         mt: 'auto',
         border: "none",
         borderTop: '2px dashed',
         borderColor: 'rgb(50,50,50,0.5)',
         ":focus": "none",
-        // position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 1300
+        position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 1300
       }}
     >
+      <Box
+        sx={{
+          position: 'absolute',
+          top: 0,
+          left: '50%',
+          width: '100%',
+          transform: 'translate(-50%, -100%)', // Positions it exactly above the footer edge
+          zIndex: 1301,
+        }}
+      >
+        <Button
+          variant="contained"
+          onClick={toggleFooter}
+          sx={{
+            width: '100%',
+            backgroundColor: 'darkgray',
+            color: 'text.primary',
+            '&:hover': { backgroundColor: 'gray' },
+            boxShadow: 3,
+          }}
+        >
+          {open ? <KeyboardArrowDownIcon /> : <KeyboardArrowUpIcon />}
+        </Button>
+      </Box>
+
+      {/* The Footer Content */}
+      <Slide direction="up" in={open} mountOnEnter unmountOnExit>
       <Container maxWidth="xl">
         <Grid container spacing={4} sx={{justifyContent: "space-between"}}>
           
@@ -44,8 +74,8 @@ const Footer = () => {
             </Typography>
             <Box component="nav" sx={{ display: 'flex', flexDirection: 'column' }}>
               <Box>
-                Katedra Inżynierii Odnawialnych Źródeł Energii 
-                <Link href="https://wksir.zut.edu.pl/struktura-wydzialu/katedra-inzynierii-odnawialnych-zrodel-energii.html" target="_blank" color="inherit" underline="hover"> ZUT <OpenInNewIcon fontSize="inherit" /></Link> | <Link href="https://oze.zut.edu.pl/" target="_blank" color="inherit" underline="hover">OZE <OpenInNewIcon fontSize="inherit" /></Link>
+                Katedra Inżynierii Odnawialnych Źródeł Energii&nbsp;
+                <Link href="https://wksir.zut.edu.pl/struktura-wydzialu/katedra-inzynierii-odnawialnych-zrodel-energii.html" target="_blank" color="inherit" underline="hover">ZUT <OpenInNewIcon fontSize="inherit" /></Link> | <Link href="https://oze.zut.edu.pl/" target="_blank" color="inherit" underline="hover">OZE <OpenInNewIcon fontSize="inherit" /></Link>
               </Box>
               <Link href="https://tlimc.szczecin.pl" target="_blank" color="inherit" underline="hover">Technikum Łączności i Multimediów Cyfrowych w Szczecinie</Link>
             </Box>
@@ -71,6 +101,7 @@ const Footer = () => {
           {new Date().getFullYear()} Platforma Edukacyjno-Badawcza OZE.
         </Typography>
       </Container>
+      </Slide>
     </Box>
   );
 };
