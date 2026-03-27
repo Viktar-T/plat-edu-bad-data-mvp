@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import Footer from './components/Footer.jsx'
 import './styles/App.css'
 import Header from './components/Header.jsx'
