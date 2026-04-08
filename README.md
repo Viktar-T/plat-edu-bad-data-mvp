@@ -26,28 +26,22 @@ The system follows a **pipeline architecture** where data flows through multiple
 
 ### 🔄 Data Flow Pipeline
 
-```
-┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
-│   IoT Devices   │───▶│   MQTT Broker   │───▶│   Node-RED      │───▶│   InfluxDB 2.x  │
-│   (Simulated)   │    │   (Mosquitto)   │    │   (Processing)  │    │   (Database)    │
-│                 │    │                 │    │                 │    │                 │
-│ • Photovoltaic  │    │ • Topic Routing │    │ • Data Validation│    │ • Time-series   │
-│ • Wind Turbine  │    │ • Authentication│    │ • Transformation│    │ • Measurements  │
-│ • Biogas Plant  │    │ • QoS Management│    │ • Aggregation   │    │ • Retention     │
-│ • Heat Boiler   │    │ • Message Retain│    │ • Error Handling│    │ • Flux Queries  │
-│ • Energy Storage│    │                 │    │ • Device Sim.   │    │                 │
-└─────────────────┘    └─────────────────┘    └─────────────────┘    └─────────────────┘
-                                                                              │
-                                                                              ▼
-                                                                   ┌─────────────────┐
-                                                                   │   Grafana       │
-                                                                   │ (Visualization) │
-                                                                   │                 │
-                                                                   │ • 7 Dashboards  │
-                                                                   │ • Alerts        │
-                                                                   │ • Analytics     │
-                                                                   │ • Reports       │
-                                                                   └─────────────────┘
+```mermaid
+flowchart LR
+   devices["IoT Devices (Simulated)<br><br>• Photovoltaic<br>• Wind Turbine<br>• Biogas Plant<br>• Heat Boiler<br>• Energy Storage"]
+   broker["MQTT Broker (Mosquitto)<br><br>• Topic Routing<br>• Authentication<br>• QoS Management<br>• Message Retain"]
+   node_red["Node-RED (Processing)<br><br>• Data Validation<br>• Transformation<br>• Aggregation<br>• Error Handling<br>• Device Sim"]
+   infux_db["InfluxDB 2.x (Database)<br><br>• Time-series<br>• Measurements<br>• Retention<br>• Flux Queries"]
+   grafana["Grafana (Visualization)<br><br>• 7 Dashboards<br>• Alerts<br>• Analytics<br>• Reports"]
+   api["API<br><br>• Data managment in json"]
+   fuxa["FUXA (SCADA/Visualization)<br><br>• views"]
+
+   devices --> broker
+   broker --> node_red
+   node_red --> infux_db
+   infux_db --> grafana
+   infux_db --> api
+   api --> fuxa
 ```
 
 > **💡 Note**: IoT devices are currently **simulated within Node-RED** using realistic mathematical models. The system is designed to easily integrate with real IoT devices by replacing simulation nodes with actual device connections.
@@ -88,9 +82,9 @@ graph LR
 - **Git**: For version control
 - **SSH Access**: To your VPS (for production deployment)
 
-### **Local Development (Windows)**
-
+## **Local Development**
 The local development environment uses **Nginx reverse proxy** on port **8080** to route requests to all services:
+### **(Windows)**
 
 ```powershell
 # Clone the repository
@@ -99,7 +93,22 @@ cd plat-edu-bad-data-mvp
 
 # Start local development environment
 .\scripts\dev-local.ps1
+```
 
+### **(Linux)**
+
+```sh
+# Clone the repository
+git clone https://github.com/Viktar-T/plat-edu-bad-data-mvp.git
+cd plat-edu-bad-data-mvp
+
+# Start local development environment
+.\scripts\dev-local.sh
+```
+
+### **Access points**
+
+```sh
 # Access all services through Nginx reverse proxy at http://localhost:8080:
 - React Frontend: http://localhost:8080/app/
 - Express API: http://localhost:8080/api/
@@ -108,7 +117,9 @@ cd plat-edu-bad-data-mvp
 - Grafana: http://localhost:8080/grafana/ (admin/admin)
 - Node-RED: http://localhost:8080/nodered/ (admin/adminpassword)
 - InfluxDB Admin: http://localhost:8080/influxdb/ (admin/admin_password_123)
-- MQTT: localhost:1883 (admin/admin_password_456) - Direct connection only
+- MQTT: localhost:1883 (admin/admin_password_456) # - Direct connection only
+- FUXA VIEW: localhost:1881/view?name=[name] # - Direct connection only
+- FUXA EDITOR: localhost:1881/editor (admin/admin) # - Direct connection only
 ```
 
 > **💡 Note**: All web services are accessible through the Nginx reverse proxy on port 8080. MQTT broker (port 1883) requires direct connection as it uses the MQTT protocol, not HTTP.
