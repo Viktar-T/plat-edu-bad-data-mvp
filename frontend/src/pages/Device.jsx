@@ -21,7 +21,16 @@ import {
     Settings 
 } from '@mui/icons-material';
 
-import { MarkersData, MarkerImageMap } from "../api/MarkersData";
+import { MarkerImageMap } from "../api/MarkersData";
+
+const Data = {
+    // "biogas-plant-simulation": await Biogas(),
+    "engine-test-bench-simulation": [
+                                        ["Prędkość obrotowa silnika", "0", "RPM"],
+                                        ["Moment obrotowy", "0", "Nm"],
+                                        ["Temperatura oleju", "0", "℃"],
+                                    ],
+}
 
 const DevicePage = () => {
     const { deviceID } = useParams();
@@ -29,7 +38,7 @@ const DevicePage = () => {
     const [showDetails, setShowDetails] = useState(true);
 
     // Logika sprawdzania urządzenia (z Twojego przykładu)
-    const device = MarkersData[deviceID];
+    const device = Data[deviceID];
     if (!deviceID || !device) {
         return (
             <Box sx={{ p: 4, textAlign: 'center' }}>
@@ -39,7 +48,13 @@ const DevicePage = () => {
             </Box>
         );
     }
-
+    
+    const info = device.map(arr => <Typography variant="body1">{arr[0]}: <strong>{arr[1] || '5.2'} {arr[2]}</strong></Typography>)
+    // const info = device.map((arr, i) =>
+    // { 
+    //     let data = <Typography key={i} variant="body1">{arr.map((value, j) => { return j>0 ? <strong> {value} </strong> : value })}</Typography>
+    //     return data;
+    // })
     const BASE_URL = import.meta.env.BASE_URL || '/';
     const imagePath = MarkerImageMap[deviceID] || `${BASE_URL}labs/5.1. Algae-inside-farm-R121/5.1. Algae-inside.jpg`;
 
@@ -101,7 +116,8 @@ const DevicePage = () => {
                                 </Typography>
                                 
                                 <Box sx={{ mb: 4, p: 2, bgcolor: 'action.hover', borderRadius: 1 }}>
-                                    <Typography variant="body1">Aktualna moc: <strong>{device.currentPower || '5.2 kW'}</strong></Typography>
+                                    
+                                    {info}
                                     <Typography variant="body1">Energia dzisiaj: <strong>{device.dailyYield || '42 kWh'}</strong></Typography>
                                 </Box>
 
