@@ -21,6 +21,7 @@ import {
     Settings 
 } from '@mui/icons-material';
 import { MarkerImageMap } from '../api/MarkersData';
+import { fetchDevice } from '../api/DeviceApi';
 
 const Data = {
     // "biogas-plant-simulation": await Biogas(),
@@ -34,12 +35,14 @@ const Data = {
                                     ],
 }
 
+
 const DevicePage = () => {
     const { deviceID } = useParams();
+    const DeviceDataAPI = fetchDevice(deviceID);
+    DeviceDataAPI.Fetch();
     const [showImage, setShowImage] = useState(true);
     const [showDetails, setShowDetails] = useState(true);
     const fuxa_url = `${window.location.protocol}//${window.location.hostname}:1881/view?name=`+deviceID;
-
     // Logika sprawdzania urządzenia (z Twojego przykładu)
     const device = Data[deviceID];
     if (!deviceID || !device) {
@@ -119,7 +122,6 @@ const DevicePage = () => {
                                 </Typography>
                                 
                                 <Box sx={{ mb: 4, p: 2, bgcolor: 'action.hover', borderRadius: 1 }}>
-                                    
                                     {info}
                                     <Typography variant="body1">Energia dzisiaj: <strong>{device.dailyYield || '42 kWh'}</strong></Typography>
                                 </Box>

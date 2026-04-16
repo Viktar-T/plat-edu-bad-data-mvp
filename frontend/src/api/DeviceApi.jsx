@@ -16,7 +16,3 @@ export function fetchDevice(id) {
     }
     return baseAPI
 }
-
-const api= fetchDevice("biogas-plant-simulation")
-api.Fetch();
-api.Acidity()

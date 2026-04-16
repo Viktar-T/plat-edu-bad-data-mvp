@@ -9,7 +9,7 @@ export class AlgaeFarm2API extends BASE_DEVICE_API {
         });
         this.json = await res.json();
     }
-    Temperature = () => new ReturnInfo("temperature", 30, "C");
+    Temperature = () => new ReturnInfo("Temperatura Oleju", 30, "C");
     Acidity = () => new ReturnInfo()
 }
 
