@@ -33,7 +33,7 @@
       {
         "name": "battery_id",
         "type": "query",
-        "query": "from(bucket: \"renewable_energy\") |> range(start: -1h) |> filter(fn: (r) => r._measurement == \"energy-storage\") |> group(columns: [\"device_id\"]) |> distinct(column: \"device_id\")",
+        "query": "from(bucket: \"renewable_energy\") |> range(start: -1h) |> filter(fn: (r) => r._measurement == \"energy-storage\") |> group(columns: [\"station_id\"]) |> distinct(column: \"station_id\")",
         "datasource": "InfluxDB 2.x",
         "refresh": 2,
         "includeAll": true,
@@ -61,7 +61,7 @@
       "targets": [
         {
           "refId": "A",
-          "query": "from(bucket: \"renewable_energy\")\n  |> range(start: -1h)\n  |> filter(fn: (r) => r._measurement == \"energy-storage\")\n  |> filter(fn: (r) => r._field == \"energy_stored\")\n  |> sum()",
+          "query": "from(bucket: \"renewable_energy\")\n  |> range(start: -1h)\n  |> filter(fn: (r) => r._measurement == \"energy-storage\")\n  |> filter(fn: (r) => r._field == \"capacity\")\n  |> sum()",
           "datasource": "InfluxDB 2.x"
         }
       ],
@@ -208,7 +208,7 @@
       "targets": [
         {
           "refId": "A",
-          "query": "from(bucket: \"renewable_energy\")\n  |> range(start: -6h)\n  |> filter(fn: (r) => r._measurement == \"energy-storage\")\n  |> filter(fn: (r) => r._field == \"energy_stored\")",
+          "query": "from(bucket: \"renewable_energy\")\n  |> range(start: -6h)\n  |> filter(fn: (r) => r._measurement == \"energy-storage\")\n  |> filter(fn: (r) => r._field == \"capacity\")",
           "datasource": "InfluxDB 2.x"
         }
       ],

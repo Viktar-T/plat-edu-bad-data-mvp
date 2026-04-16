@@ -33,7 +33,7 @@
       {
         "name": "boiler_id",
         "type": "query",
-        "query": "from(bucket: \"renewable_energy\") |> range(start: -1h) |> filter(fn: (r) => r._measurement == \"heat-boiler\") |> group(columns: [\"device_id\"]) |> distinct(column: \"device_id\")",
+        "query": "from(bucket: \"renewable_energy\") |> range(start: -1h) |> filter(fn: (r) => r._measurement == \"heat_telemetry\") |> group(columns: [\"station_id\"]) |> distinct(column: \"station_id\")",
         "datasource": "InfluxDB 2.x",
         "refresh": 2,
         "includeAll": true,
@@ -42,7 +42,7 @@
       {
         "name": "location",
         "type": "query",
-        "query": "from(bucket: \"renewable_energy\") |> range(start: -1h) |> filter(fn: (r) => r._measurement == \"heat-boiler\") |> group(columns: [\"location\"]) |> distinct(column: \"location\")",
+        "query": "from(bucket: \"renewable_energy\") |> range(start: -1h) |> filter(fn: (r) => r._measurement == \"heat_telemetry\") |> group(columns: [\"location\"]) |> distinct(column: \"location\")",
         "datasource": "InfluxDB 2.x",
         "refresh": 2,
         "includeAll": true,
@@ -61,7 +61,7 @@
       "targets": [
         {
           "refId": "A",
-          "query": "from(bucket: \"renewable_energy\")\n  |> range(start: -1h)\n  |> filter(fn: (r) => r._measurement == \"heat-boiler\")\n  |> filter(fn: (r) => r._field == \"heat_output\")\n  |> sum()",
+          "query": "from(bucket: \"renewable_energy\")\n  |> range(start: -1h)\n  |> filter(fn: (r) => r._measurement == \"heat_telemetry\")\n  |> filter(fn: (r) => r._field == \"heat_rejection_rate_w\")\n  |> sum()",
           "datasource": "InfluxDB 2.x"
         }
       ],
@@ -108,7 +108,7 @@
       "targets": [
         {
           "refId": "A",
-          "query": "from(bucket: \"renewable_energy\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"heat-boiler\")\n  |> filter(fn: (r) => r._field == \"efficiency\")\n  |> mean()",
+          "query": "from(bucket: \"renewable_energy\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"heat_telemetry\")\n  |> filter(fn: (r) => r._field == \"thermal_efficiency_percent\")\n  |> mean()",
           "datasource": "InfluxDB 2.x"
         }
       ],
@@ -157,7 +157,7 @@
       "targets": [
         {
           "refId": "A",
-          "query": "from(bucket: \"renewable_energy\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"heat-boiler\")\n  |> filter(fn: (r) => r._field == \"water_temperature\")\n  |> mean()",
+          "query": "from(bucket: \"renewable_energy\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"heat_telemetry\")\n  |> filter(fn: (r) => r._field == \"coolant_outlet_temperature_c\")\n  |> mean()",
           "datasource": "InfluxDB 2.x"
         }
       ],
@@ -208,7 +208,7 @@
       "targets": [
         {
           "refId": "A",
-          "query": "from(bucket: \"renewable_energy\")\n  |> range(start: -6h)\n  |> filter(fn: (r) => r._measurement == \"heat-boiler\")\n  |> filter(fn: (r) => r._field == \"heat_output\")",
+          "query": "from(bucket: \"renewable_energy\")\n  |> range(start: -6h)\n  |> filter(fn: (r) => r._measurement == \"heat_telemetry\")\n  |> filter(fn: (r) => r._field == \"heat_rejection_rate_w\")",
           "datasource": "InfluxDB 2.x"
         }
       ],
@@ -295,7 +295,7 @@
       "targets": [
         {
           "refId": "A",
-          "query": "from(bucket: \"renewable_energy\")\n  |> range(start: -6h)\n  |> filter(fn: (r) => r._measurement == \"heat-boiler\")\n  |> filter(fn: (r) => r._field == \"water_temperature\")",
+          "query": "from(bucket: \"renewable_energy\")\n  |> range(start: -6h)\n  |> filter(fn: (r) => r._measurement == \"heat_telemetry\")\n  |> filter(fn: (r) => r._field == \"coolant_outlet_temperature_c\")",
           "datasource": "InfluxDB 2.x"
         }
       ],
@@ -382,7 +382,7 @@
       "targets": [
         {
           "refId": "A",
-          "query": "from(bucket: \"renewable_energy\")\n  |> range(start: -6h)\n  |> filter(fn: (r) => r._measurement == \"heat-boiler\")\n  |> filter(fn: (r) => r._field == \"efficiency\")",
+          "query": "from(bucket: \"renewable_energy\")\n  |> range(start: -6h)\n  |> filter(fn: (r) => r._measurement == \"heat_telemetry\")\n  |> filter(fn: (r) => r._field == \"thermal_efficiency_percent\")",
           "datasource": "InfluxDB 2.x"
         }
       ],
@@ -469,7 +469,7 @@
       "targets": [
         {
           "refId": "A",
-          "query": "from(bucket: \"renewable_energy\")\n  |> range(start: -6h)\n  |> filter(fn: (r) => r._measurement == \"heat-boiler\")\n  |> filter(fn: (r) => r._field == \"fuel_consumption\")",
+          "query": "from(bucket: \"renewable_energy\")\n  |> range(start: -6h)\n  |> filter(fn: (r) => r._measurement == \"heat_telemetry\")\n  |> filter(fn: (r) => r._field == \"mass_flow_rate_kg_s\")",
           "datasource": "InfluxDB 2.x"
         }
       ],

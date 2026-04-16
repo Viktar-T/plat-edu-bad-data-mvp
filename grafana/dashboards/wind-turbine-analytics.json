@@ -33,7 +33,7 @@
       {
         "name": "turbine_id",
         "type": "query",
-        "query": "union(tables: [from(bucket: \"wind-vawt-simulation\"), from(bucket: \"wind-hawt-hybrid-simulation\")]) |> range(start: -1h) |> filter(fn: (r) => r._measurement == \"@v2.0-wind-vawt-simulation.json\" or r._measurement == \"@v2.0-wind-hawt-hybrid-simulation.json\") |> group(columns: [\"device_id\"]) |> distinct(column: \"device_id\")",
+        "query": "from(bucket: \"renewable_energy\") |> range(start: -1h) |> filter(fn: (r) => r._measurement == \"wind_telemetry\") |> group(columns: [\"station_id\"]) |> distinct(column: \"station_id\")",
         "datasource": "InfluxDB 2.x",
         "refresh": 2,
         "includeAll": true,
@@ -42,7 +42,7 @@
       {
         "name": "location",
         "type": "query",
-        "query": "union(tables: [from(bucket: \"wind-vawt-simulation\"), from(bucket: \"wind-hawt-hybrid-simulation\")]) |> range(start: -1h) |> filter(fn: (r) => r._measurement == \"@v2.0-wind-vawt-simulation.json\" or r._measurement == \"@v2.0-wind-hawt-hybrid-simulation.json\") |> group(columns: [\"location\"]) |> distinct(column: \"location\")",
+        "query": "from(bucket: \"renewable_energy\") |> range(start: -1h) |> filter(fn: (r) => r._measurement == \"wind_telemetry\") |> group(columns: [\"location\"]) |> distinct(column: \"location\")",
         "datasource": "InfluxDB 2.x",
         "refresh": 2,
         "includeAll": true,
@@ -61,7 +61,7 @@
       "targets": [
         {
           "refId": "A",
-          "query": "union(tables: [from(bucket: \"wind-vawt-simulation\"), from(bucket: \"wind-hawt-hybrid-simulation\")])\n  |> range(start: -1h)\n  |> filter(fn: (r) => r._measurement == \"@v2.0-wind-vawt-simulation.json\" or r._measurement == \"@v2.0-wind-hawt-hybrid-simulation.json\")\n  |> filter(fn: (r) => r._field == \"power_output\")\n  |> sum()",
+          "query": "from(bucket: \"renewable_energy\")\n  |> range(start: -1h)\n  |> filter(fn: (r) => r._measurement == \"wind_telemetry\")\n  |> filter(fn: (r) => r._field == \"active_power_w\")\n  |> sum()",
           "datasource": "InfluxDB 2.x"
         }
       ],
@@ -108,7 +108,7 @@
       "targets": [
         {
           "refId": "A",
-          "query": "union(tables: [from(bucket: \"wind-vawt-simulation\"), from(bucket: \"wind-hawt-hybrid-simulation\")])\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"@v2.0-wind-vawt-simulation.json\" or r._measurement == \"@v2.0-wind-hawt-hybrid-simulation.json\")\n  |> filter(fn: (r) => r._field == \"efficiency\")\n  |> mean()",
+          "query": "from(bucket: \"renewable_energy\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"wind_telemetry\")\n  |> filter(fn: (r) => r._field == \"power_coefficient_cp\")\n  |> mean()",
           "datasource": "InfluxDB 2.x"
         }
       ],
@@ -157,7 +157,7 @@
       "targets": [
         {
           "refId": "A",
-          "query": "union(tables: [from(bucket: \"wind-vawt-simulation\"), from(bucket: \"wind-hawt-hybrid-simulation\")])\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"@v2.0-wind-vawt-simulation.json\" or r._measurement == \"@v2.0-wind-hawt-hybrid-simulation.json\")\n  |> filter(fn: (r) => r._field == \"wind_speed\")\n  |> mean()",
+          "query": "from(bucket: \"renewable_energy\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"wind_telemetry\")\n  |> filter(fn: (r) => r._field == \"wind_speed_m_s\")\n  |> mean()",
           "datasource": "InfluxDB 2.x"
         }
       ],
@@ -208,7 +208,7 @@
       "targets": [
         {
           "refId": "A",
-          "query": "union(tables: [from(bucket: \"wind-vawt-simulation\"), from(bucket: \"wind-hawt-hybrid-simulation\")])\n  |> range(start: -6h)\n  |> filter(fn: (r) => r._measurement == \"@v2.0-wind-vawt-simulation.json\" or r._measurement == \"@v2.0-wind-hawt-hybrid-simulation.json\")\n  |> filter(fn: (r) => r._field == \"power_output\")",
+          "query": "from(bucket: \"renewable_energy\")\n  |> range(start: -6h)\n  |> filter(fn: (r) => r._measurement == \"wind_telemetry\")\n  |> filter(fn: (r) => r._field == \"active_power_w\")",
           "datasource": "InfluxDB 2.x"
         }
       ],
@@ -295,7 +295,7 @@
       "targets": [
         {
           "refId": "A",
-          "query": "union(tables: [from(bucket: \"wind-vawt-simulation\"), from(bucket: \"wind-hawt-hybrid-simulation\")])\n  |> range(start: -6h)\n  |> filter(fn: (r) => r._measurement == \"@v2.0-wind-vawt-simulation.json\" or r._measurement == \"@v2.0-wind-hawt-hybrid-simulation.json\")\n  |> filter(fn: (r) => r._field == \"wind_speed\")",
+          "query": "from(bucket: \"renewable_energy\")\n  |> range(start: -6h)\n  |> filter(fn: (r) => r._measurement == \"wind_telemetry\")\n  |> filter(fn: (r) => r._field == \"wind_speed_m_s\")",
           "datasource": "InfluxDB 2.x"
         }
       ],
@@ -382,7 +382,7 @@
       "targets": [
         {
           "refId": "A",
-          "query": "union(tables: [from(bucket: \"wind-vawt-simulation\"), from(bucket: \"wind-hawt-hybrid-simulation\")])\n  |> range(start: -6h)\n  |> filter(fn: (r) => r._measurement == \"@v2.0-wind-vawt-simulation.json\" or r._measurement == \"@v2.0-wind-hawt-hybrid-simulation.json\")\n  |> filter(fn: (r) => r._field == \"efficiency\")",
+          "query": "from(bucket: \"renewable_energy\")\n  |> range(start: -6h)\n  |> filter(fn: (r) => r._measurement == \"wind_telemetry\")\n  |> filter(fn: (r) => r._field == \"power_coefficient_cp\")",
           "datasource": "InfluxDB 2.x"
         }
       ],
@@ -469,7 +469,7 @@
       "targets": [
         {
           "refId": "A",
-          "query": "union(tables: [from(bucket: \"wind-vawt-simulation\"), from(bucket: \"wind-hawt-hybrid-simulation\")])\n  |> range(start: -6h)\n  |> filter(fn: (r) => r._measurement == \"@v2.0-wind-vawt-simulation.json\" or r._measurement == \"@v2.0-wind-hawt-hybrid-simulation.json\")\n  |> filter(fn: (r) => r._field == \"rotor_speed\")",
+          "query": "from(bucket: \"renewable_energy\")\n  |> range(start: -6h)\n  |> filter(fn: (r) => r._measurement == \"wind_telemetry\")\n  |> filter(fn: (r) => r._field == \"rotor_speed_rpm\")",
           "datasource": "InfluxDB 2.x"
         }
       ],

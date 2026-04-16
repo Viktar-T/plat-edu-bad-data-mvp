@@ -141,53 +141,54 @@ app.post("/api/query", async (req, res) => {
 app.get("/api/summary/:machine", async (req, res) => {
     // parameter to provide when calling api : name of the table in database for given machine
     const machines = {
-        "big_turbine": "wind-vawt",
-        "charger": "pv-hulajnogi",
-        "heat_boiler": "heat-boiler",
-        "biogas": "biogas-plant",
-        "storage": "energy-storage",
-        "pv_panels": "pv-hybrid",
-        "wind_turbine": "wind-hawt-hybrid",
+        "big_turbine": { measurement: "wind_telemetry", station: "turbine_vertical" },
+        "charger": { measurement: "pv_telemetry", station: "ladowarka_sloneczna" },
+        "heat_boiler": { measurement: "heat_telemetry", station: "heat_system" },
+        "biogas": { measurement: "biogas_telemetry", station: "biogas" },
+        "storage": { measurement: "energy-storage", station: "turbine_is" },
+        "pv_panels": { measurement: "pv_telemetry", station: "pv_panels" },
+        "wind_turbine": { measurement: "wind_telemetry", station: "wind_turbine" },
         "algae_farm": null, // Will be determined by device_id
-        "engine_test_bench": "engine-test-bench"
+        "engine_test_bench": { measurement: "engine_telemetry", station: "engine_bench" }
     }
-    
-    // Map device_id to measurement for algae farms
+
+    // Map device_id to { measurement, station } for algae farms
     const deviceIdToMeasurement = {
-        "algy": "algae-farm-1",
-        "big_algy": "algae-farm-2"
+        "algy": { measurement: "algae_telemetry", station: "algy" },
+        "big_algy": { measurement: "algae_telemetry", station: "big_algy" }
     }
     
     const machine = req.params.machine;
     const deviceId = req.query?.device_id;
     const time = req.query?.start;
     
-    // Determine measurement name
-    let measurement = machines[machine];
+    // Determine target configuration
+    let target = machines[machine];
     
-    // Special handling for algae_farm - use device_id to determine measurement
+    // Special handling for algae_farm - use device_id to determine target
     if (machine === "algae_farm" && deviceId && deviceIdToMeasurement[deviceId]) {
-        measurement = deviceIdToMeasurement[deviceId];
+        target = deviceIdToMeasurement[deviceId];
     }
     
-    if (!measurement) {
+    if (!target) {
         return res.status(400).json({ error: `Unknown machine type: ${machine} or missing device_id for algae_farm` });
     }
     
     let fluxQuery = `
         from(bucket: "${bucket}")
         |> range(start: -${time || "2m"})
-        |> filter(fn: (r) => r["_measurement"] == "${measurement}")
+        |> filter(fn: (r) => r["_measurement"] == "${target.measurement}")
+        |> filter(fn: (r) => r["station_id"] == "${target.station}")
         |> last()
     `;
     
-    console.log(`Query for ${machine} (${measurement}):`);
+    console.log(`Query for ${machine} (${target.measurement}:${target.station}):`);
     console.log(fluxQuery);
     
     try {
         const rows = await Query(fluxQuery);
         const fieldCount = Object.keys(rows).length;
-        console.log(`Query for ${machine} (${measurement}): ${fieldCount} fields found`);
+        console.log(`Query for ${machine} (${target.measurement}): ${fieldCount} fields found`);
         if (fieldCount === 0) {
             console.log('⚠️ No data returned from InfluxDB');
         }
