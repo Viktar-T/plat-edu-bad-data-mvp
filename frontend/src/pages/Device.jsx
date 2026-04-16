@@ -20,6 +20,7 @@ import {
     Info, 
     Settings 
 } from '@mui/icons-material';
+import { MarkerImageMap } from '../api/MarkersData';
 
 const Data = {
     // "biogas-plant-simulation": await Biogas(),
@@ -27,6 +28,9 @@ const Data = {
                                         ["Prędkość obrotowa silnika", "0", "RPM"],
                                         ["Moment obrotowy", "0", "Nm"],
                                         ["Temperatura oleju", "0", "℃"],
+                                    ],
+    "biogas-plant-simulation": [
+                                        ["temp", "0", "℃"],
                                     ],
 }
 

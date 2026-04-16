@@ -8,11 +8,11 @@ import { useEffect, useState } from "react";
 import MapSVG from "../components/MapSVG";
 import WindTurbine from "../api/WindTurbine";
 import Photovoltaic from "../api/Photovoltaic";
-import Biogas from "../api/Biogas";
+import {Biogas} from "../api/Biogas";
 import PVPanels from "../api/PVPanels";
 import WindTurbineHAWT from "../api/WindTurbineHAWT";
 import AlgaeFarm1 from "../api/AlgaeFarm1";
-import AlgaeFarm2 from "../api/AlgaeFarm2";
+import { AlgaeFarm2 } from "../api/AlgaeFarm2";
 import { MarkersData, GetMarkersOverlay } from "../api/MarkersData"
 import { GetRoomsOverlay } from "../api/RoomsData";
 import { GetEletricLinesOverlay } from "../api/EletricLinesData";

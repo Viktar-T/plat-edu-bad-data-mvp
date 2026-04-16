@@ -1,4 +1,4 @@
-import { BASE_DEVICE_API } from "./DeviceApi";
+import { BASE_DEVICE_API } from "./BaseDeviceAPI";
 import API_SERVER_URL from "./Server";
 
 export class BiogasAPI extends BASE_DEVICE_API {
@@ -12,8 +12,6 @@ export class BiogasAPI extends BASE_DEVICE_API {
     Temperature = () => getValue("temperature")
 }
 
-async function Biogas() {
-
+export async function Biogas() {
     return data;
 }
-
