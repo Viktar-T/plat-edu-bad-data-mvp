@@ -1,13 +1,19 @@
+import { BASE_DEVICE_API } from "./DeviceApi";
 import API_SERVER_URL from "./Server";
 
-async function Biogas() {
-    const res = await fetch(API_SERVER_URL+"/api/summary/biogas?device_id=biogas", {
-        method: "GET",
-        headers: { "Content-Type": "application/json" },
-    });
-    const data = await res.json();
-    return data;
+export class BiogasAPI extends BASE_DEVICE_API {
+    Fetch = async ()=>{
+        const res = await fetch(API_SERVER_URL+"/api/summary/biogas?device_id=biogas", {
+            method: "GET",
+            headers: { "Content-Type": "application/json" },
+        });
+        this.json = await res.json();
+    }
+    Temperature = () => getValue("temperature")
 }
 
-export default Biogas;
+async function Biogas() {
+
+    return data;
+}
 
