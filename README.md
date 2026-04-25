@@ -117,7 +117,7 @@ cd plat-edu-bad-data-mvp
 - Grafana: http://localhost:8080/grafana/ (admin/admin)
 - Node-RED: http://localhost:8080/nodered/ (admin/adminpassword)
 - InfluxDB Admin: http://localhost:8080/influxdb/ (admin/admin_password_123)
-- MQTT: localhost:1883 (admin/admin_password_456) # - Direct connection only
+- MQTT: localhost:1883 (kioze_edge/mosquitto_edge2026) # - Direct connection only
 - FUXA VIEW: localhost:1881/view?name=[name] # - Direct connection only
 - FUXA EDITOR: localhost:1881/editor (admin/admin) # - Direct connection only
 ```
@@ -164,7 +164,7 @@ sudo docker-compose up -d
 # - Grafana: http://robert108.mikrus.xyz:20108/grafana/ (admin/admin)
 # - Node-RED: http://robert108.mikrus.xyz:20108/nodered/ (admin/adminpassword)
 # - InfluxDB Admin: http://robert108.mikrus.xyz:20108/influxdb/ (admin/admin_password_123)
-# - MQTT: robert108.mikrus.xyz:40098 (admin/admin_password_456) - Direct connection only
+# - MQTT: robert108.mikrus.xyz:40098 (kioze_edge/mosquitto_edge2026) - Direct connection only
 ```
 
 **Quick Access Links:**
@@ -173,7 +173,7 @@ sudo docker-compose up -d
 - 📊 [Grafana Dashboards](http://robert108.mikrus.xyz:20108/grafana/) - Data visualization (admin/admin)
 - 🔄 [Node-RED Editor](http://robert108.mikrus.xyz:20108/nodered/) - Flow editor (admin/adminpassword)
 - 💾 [InfluxDB Admin](http://robert108.mikrus.xyz:20108/influxdb/) - Database administration (admin/admin_password_123)
-- 📡 MQTT Broker: `robert108.mikrus.xyz:40098` - Direct connection (admin/admin_password_456)
+- 📡 MQTT Broker: `robert108.mikrus.xyz:40098` - Direct connection (kioze_edge/mosquitto_edge2026)
 
 > **💡 Note**: All web services are accessible through the Nginx reverse proxy on port **20108**. MQTT broker requires direct connection on port **40098** as it uses the MQTT protocol, not HTTP.
 
@@ -308,7 +308,7 @@ This project uses a **simplified MVP approach** that prioritizes ease of setup w
 - ✅ Service configurations
 
 **Default Passwords (already in template):**
-- **MQTT**: `admin` / `admin_password_456`
+- **MQTT**: `admin` / `mosquitto_edge2026`
 - **InfluxDB**: `admin` / `admin_password_123`
 - **InfluxDB Token**: `simple_token_12345678901234567890123456789012`
 - **Node-RED**: `admin` / `adminpassword`
@@ -413,7 +413,7 @@ sleep 10
 sudo docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
 
 # Test MQTT connection
-sudo docker exec iot-mosquitto mosquitto_pub -h localhost -u admin -P admin_password_456 -t test/topic -m "test"
+sudo docker exec iot-mosquitto mosquitto_pub -h localhost -u kioze_edge -P mosquitto_edge2026 -t test/topic -m "test"
 
 # Test InfluxDB (should return HTTP 204)
 curl -I http://localhost:8086/health
@@ -439,7 +439,7 @@ Once services are running, access them through the Nginx reverse proxy:
 - 💾 **InfluxDB Admin**: http://edubad.zut.edu.pl/influxdb/ (admin/admin_password_123)
 
 **Direct Access (MQTT only):**
-- 📡 **MQTT Broker**: `edubad.zut.edu.pl:40098` (admin/admin_password_456)
+- 📡 **MQTT Broker**: `edubad.zut.edu.pl:40098` (kioze_edge/mosquitto_edge2026)
 - 📡 **MQTT WebSocket**: `edubad.zut.edu.pl:9001`
 
 #### **Step 10.5: Configure InfluxDB in Node-RED UI (IMPORTANT)**
@@ -653,7 +653,7 @@ sudo docker exec iot-nginx curl http://iot-influxdb2:8086/health
 - **Grafana**: `admin` / `admin`
 - **Node-RED**: `admin` / `adminpassword`
 - **InfluxDB**: `admin` / `admin_password_123`
-- **MQTT**: `admin` / `admin_password_456`
+- **MQTT**: `admin` / `mosquitto_edge2026`
 
 
 ---
@@ -670,7 +670,7 @@ The system uses a **simplified approach** with a single `.env.production` file c
 Create `.env.production` locally with all required configuration values (passwords, tokens, server settings, ports, URLs). Then transfer it to the server using SCP as described in the deployment steps above.
 
 **Default Passwords (MVP/Study Version):**
-- **MQTT**: `admin` / `admin_password_456`
+- **MQTT**: `admin` / `mosquitto_edge2026`
 - **InfluxDB**: `admin` / `admin_password_123`
 - **Node-RED**: `admin` / `adminpassword`
 - **Grafana**: `admin` / `admin`
