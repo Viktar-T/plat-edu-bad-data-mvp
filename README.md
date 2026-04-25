@@ -1,4 +1,4 @@
-﻿# 🌱 IoT Renewable Energy Monitoring System
+# 🌱 IoT Renewable Energy Monitoring System
 
 > **A comprehensive IoT-based real-time monitoring system for renewable energy sources** including photovoltaic panels, wind turbines, biogas plants, heat boilers, and energy storage systems. Built with Node-RED, MQTT, InfluxDB 2.x, and Grafana using Docker containerization.
 
@@ -442,24 +442,33 @@ Once services are running, access them through the Nginx reverse proxy:
 - 📡 **MQTT Broker**: `edubad.zut.edu.pl:40098` (kioze_edge/mosquitto_edge2026)
 - 📡 **MQTT WebSocket**: `edubad.zut.edu.pl:9001`
 
-#### **Step 10.5: Configure InfluxDB in Node-RED UI (IMPORTANT)**
+#### **Step 10.5: Configure Security Passwords in Node-RED UI (IMPORTANT)**
 
-After services are running, you **must** configure InfluxDB authentication in Node-RED UI:
+After services are running, you **must** configure the internal security authentication variables in the Node-RED UI. Node-RED strictly strips all passwords from source-controlled `flows.json` files for security:
 
 1. **Open Node-RED**: http://edubad.zut.edu.pl/nodered/ (admin/adminpassword)
-2. **Access Configuration Nodes**: Click menu (☰) → "Configuration nodes"
-3. **Configure Each InfluxDB Config Node**:
-   - Double-click each "InfluxDB" configuration node
+2. **Access Configuration Nodes**: Click menu (☰) → "Configuration nodes" (on the right sidebar)
+
+3. **Configure the InfluxDB Node**:
+   - Double-click the "InfluxDB" configuration node
    - Set the following values:
      - **URL**: `http://influxdb:8086`
      - **Version**: `2.0`
      - **Organization**: `renewable_energy_org`
      - **Bucket**: `renewable_energy`
      - **Token**: `simple_token_12345678901234567890123456789012` (lock icon 🔒 should appear)
-   - Click "Done"
-4. **Deploy**: Click the red "Deploy" button (this saves encrypted credentials to `flows_cred.json`)
+   - Click "Update"
+   
+4. **Configure the Mosquitto MQTT Node**:
+   - Double-click the "MQTT Broker" configuration node
+   - Click the **Security** tab
+   - Enter Username: `kioze_edge`
+   - Enter Password: `mosquitto_edge2026`
+   - Click "Update"
 
-> **💡 Note**: Node-RED stores InfluxDB tokens in encrypted `flows_cred.json`, not in flow JSON files. You must configure credentials in the UI and deploy for them to be saved. Without this step, Node-RED will show "unauthorized access" errors when writing to InfluxDB.
+5. **Deploy**: Click the red "Deploy" button (this encrypts and saves both sets of credentials internally).
+
+> **💡 Note**: Node-RED strictly stores all passwords in an encrypted `flows_cred.json` vault which is purposely excluded from your active commits. A new developer pulling the code on a fresh machine will always encounter "connecting" or "unauthorized access" errors until they manually perform this step!
 
 #### **Step 11: Common Management Commands**
 
