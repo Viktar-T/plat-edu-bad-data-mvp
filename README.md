@@ -28,13 +28,43 @@ The system follows a **pipeline architecture** where data flows through multiple
 
 ```mermaid
 flowchart LR
-   devices["IoT Devices (Simulated)<br><br>• Photovoltaic<br>• Wind Turbine<br>• Biogas Plant<br>• Heat Boiler<br>• Energy Storage"]
-   broker["MQTT Broker (Mosquitto)<br><br>• Topic Routing<br>• Authentication<br>• QoS Management<br>• Message Retain"]
-   node_red["Node-RED (Processing)<br><br>• Data Validation<br>• Transformation<br>• Aggregation<br>• Error Handling<br>• Device Sim"]
-   infux_db["InfluxDB 2.x (Database)<br><br>• Time-series<br>• Measurements<br>• Retention<br>• Flux Queries"]
-   grafana["Grafana (Visualization)<br><br>• 7 Dashboards<br>• Alerts<br>• Analytics<br>• Reports"]
-   api["API<br><br>• Data managment in json"]
-   fuxa["FUXA (SCADA/Visualization)<br><br>• views"]
+   devices["`**IoT Devices (Simulated)**
+   • Photovoltaic
+   • Wind Turbine
+   • Biogas Plant
+   • Heat Boiler
+   • Energy Storage`"]
+   
+   broker["`**MQTT Broker (Mosquitto)**
+   • Topic Routing
+   • Authentication
+   • QoS Management
+   • Message Retain`"]
+   
+   node_red["`**Node-RED (Processing)**
+   • Data Validation
+   • Transformation
+   • Aggregation
+   • Error Handling
+   • Device Sim`"]
+   
+   infux_db["`**InfluxDB 2.x (Database)**
+   • Time-series
+   • Measurements
+   • Retention
+   • Flux Queries`"]
+   
+   grafana["`**Grafana (Visualization)**
+   • 7 Dashboards
+   • Alerts
+   • Analytics
+   • Reports`"]
+   
+   api["`**API**
+   • Data managment in json`"]
+   
+   fuxa["`**FUXA (SCADA/Visualization)**
+   • views`"]
 
    devices --> broker
    broker --> node_red
