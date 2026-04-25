@@ -1,0 +1,96 @@
+[
+    {
+        "id": "cdm-universal-gateway-sub",
+        "type": "mqtt in",
+        "z": "cdm-universal-gateway",
+        "name": "MQTT Physical & Edge Ingestion",
+        "topic": "wksir/kioze/+/+/telemetry",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "mqtt-broker-config",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 180,
+        "y": 140,
+        "wires": [
+            [
+                "cdm-universal-transformer"
+            ]
+        ]
+    },
+    {
+        "id": "cdm-universal-transformer",
+        "type": "function",
+        "z": "cdm-universal-gateway",
+        "name": "Validation & Universal Schema Transformer",
+        "func": "const incoming = msg.payload;\nconst topicParts = msg.topic.split('/');\n\n// Expecting topic: wksir/kioze/<category>/<station_id>/telemetry\nif (topicParts.length < 5) {\n    msg.status = 'invalid';\n    msg.error = 'Invalid Topic Structure';\n    return [null, msg];\n}\n\nconst category = topicParts[2];\nconst station_id = topicParts[3];\n\n// Hard check validation for structural fields\nif (!incoming.data && !incoming.fields && typeof incoming !== 'object') {\n    msg.status = 'invalid';\n    msg.error = 'Missing internal telemetry payload';\n    return [null, msg];\n}\n\n// 1. Separate Tags\nmsg.tags = {\n    site_id: \"wksir_kioze\",\n    category: category,\n    station_id: station_id,\n    device_model: incoming.device_model || incoming.device_type || \"physical_edge_generic\",\n    connection_type: incoming.connection_type || \"mqtt_telemetry\"\n};\n\n['culture_strain', 'working_fluid', 'sensor_array', 'fuel_type'].forEach(t => {\n    if (incoming[t]) msg.tags[t] = incoming[t];\n});\n\n// Remove undefined/null tags\nObject.keys(msg.tags).forEach(key => {\n    if (msg.tags[key] === undefined || msg.tags[key] === null) {\n        delete msg.tags[key];\n    }\n});\n\n// Set timestamp locally from packet\nmsg.timestamp = incoming.timestamp ? new Date(incoming.timestamp).getTime() : new Date().getTime();\n\n// 2. Process Fields and Prune Nulls (Core Physical Protection)\nconst fieldsOut = {};\nconst dataFields = incoming.data || incoming.fields || incoming;\n\nfor (const [key, value] of Object.entries(dataFields)) {\n    // Dynamically delete nulls\n    if (value !== null && value !== undefined) {\n        fieldsOut[key] = typeof value === 'string' && !isNaN(value) ? parseFloat(value) : value;\n    }\n}\n\nif (incoming.status && incoming.status !== null) {\n    fieldsOut.status = incoming.status;\n}\n\nif (Object.keys(fieldsOut).length === 0) {\n    fieldsOut.heartbeat = 1; \n}\n\n// DYNAMIC MEASUREMENT ROUTING\nmsg.measurement = category + '_telemetry';\n\n// Package payload for InfluxDB V2\nmsg.payload = [fieldsOut, msg.tags];\nmsg.status = 'valid';\n\nreturn [msg, null];",
+        "outputs": 2,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 140,
+        "wires": [
+            [
+                "cdm-universal-influx-writer",
+                "cdm-db-success-log"
+            ],
+            [
+                "cdm-db-error-log"
+            ]
+        ]
+    },
+    {
+        "id": "cdm-universal-influx-writer",
+        "type": "influxdb out",
+        "z": "cdm-universal-gateway",
+        "influxdb": "influxdb-config",
+        "name": "Dynamic InfluxDB Publisher",
+        "measurement": "",
+        "precision": "ms",
+        "precisionV18FluxV20": "ms",
+        "org": "renewable_energy_org",
+        "bucket": "renewable_energy",
+        "tags": "",
+        "x": 840,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "cdm-db-success-log",
+        "type": "debug",
+        "z": "cdm-universal-gateway",
+        "name": "Gateway Success Log",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 820,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "cdm-db-error-log",
+        "type": "debug",
+        "z": "cdm-universal-gateway",
+        "name": "Gateway Error Log",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "error",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 810,
+        "y": 240,
+        "wires": []
+    }
+]

@@ -145,33 +145,22 @@ app.get("/api/summary/:machine", async (req, res) => {
         "charger": { measurement: "pv_telemetry", station: "ladowarka_sloneczna" },
         "heat_boiler": { measurement: "heat_telemetry", station: "heat_system" },
         "biogas": { measurement: "biogas_telemetry", station: "biogas" },
-        "storage": { measurement: "energy-storage", station: "turbine_is" },
+        "storage": { measurement: "energy_storage_telemetry", station: "storage_1" },
         "pv_panels": { measurement: "pv_telemetry", station: "pv_panels" },
         "wind_turbine": { measurement: "wind_telemetry", station: "wind_turbine" },
-        "algae_farm": null, // Will be determined by device_id
+        "algae_farm_1": { measurement: "algae_telemetry", station: "inside_farm_r121" },
+        "algae_farm_2": { measurement: "algae_telemetry", station: "outside" },
         "engine_test_bench": { measurement: "engine_telemetry", station: "engine_bench" }
-    }
-
-    // Map device_id to { measurement, station } for algae farms
-    const deviceIdToMeasurement = {
-        "algy": { measurement: "algae_telemetry", station: "algy" },
-        "big_algy": { measurement: "algae_telemetry", station: "big_algy" }
     }
     
     const machine = req.params.machine;
-    const deviceId = req.query?.device_id;
     const time = req.query?.start;
     
     // Determine target configuration
     let target = machines[machine];
     
-    // Special handling for algae_farm - use device_id to determine target
-    if (machine === "algae_farm" && deviceId && deviceIdToMeasurement[deviceId]) {
-        target = deviceIdToMeasurement[deviceId];
-    }
-    
     if (!target) {
-        return res.status(400).json({ error: `Unknown machine type: ${machine} or missing device_id for algae_farm` });
+        return res.status(400).json({ error: `Unknown machine type: ${machine}` });
     }
     
     let fluxQuery = `
