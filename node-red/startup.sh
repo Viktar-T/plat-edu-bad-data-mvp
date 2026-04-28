@@ -91,7 +91,7 @@ else
     else
         # Check if flows.json only has the default flow (usually just one flow with minimal content)
         # Count the number of flow objects (tabs) - if only 1, it's likely the default flow
-        FLOW_COUNT=$(cat /data/flows.json | grep -c '"type":"tab"' || echo "0")
+        FLOW_COUNT=$(grep -c '"type":"tab"' /data/flows.json || true)
         if [ "$FLOW_COUNT" -le 1 ]; then
             FLOWS_EMPTY=true
             echo "📥 flows.json contains only default flow (${FLOW_COUNT} tab(s)), will reload from /flows"
