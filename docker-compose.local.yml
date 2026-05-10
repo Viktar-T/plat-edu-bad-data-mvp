@@ -39,9 +39,9 @@ services:
                     "-h",
                     "localhost",
                     "-u",
-                    "admin",
+                    "kioze_edge",
                     "-P",
-                    "admin_password_456",
+                    "mosquitto_edge2026",
                     "-t",
                     "system/health/mosquitto",
                     "-m",
@@ -302,8 +302,10 @@ services:
         healthcheck:
             test:
                 [
-                    "CMD-SHELL",
-                    "wget --quiet --tries=1 --spider http://127.0.0.1:1881/ || exit 1",
+                    "CMD",
+                    "node",
+                    "-e",
+                    "require('http').get('http://127.0.0.1:1881/', (res) => res.statusCode === 200 ? process.exit(0) : process.exit(1)).on('error', () => process.exit(1))",
                 ]
             interval: 30s
             timeout: 10s
@@ -338,7 +340,7 @@ services:
             test:
                 [
                     "CMD-SHELL",
-                    "wget --quiet --tries=1 --spider http://localhost/health || exit 1",
+                    "wget --quiet --tries=1 --spider http://127.0.0.1/health || exit 1",
                 ]
             interval: 30s
             timeout: 10s
