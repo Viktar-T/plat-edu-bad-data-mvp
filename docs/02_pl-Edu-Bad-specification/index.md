@@ -1,0 +1,2 @@
+PROMPT:
+analyse whole project. The goal is to build detailed specification for the project. Write detailed specification inside @docs\pl-Edu-Bad-specification folder. The folder should contain index.md file and all nesesery files dedicated to each technology from the tech stack.
