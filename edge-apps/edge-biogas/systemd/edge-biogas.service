@@ -1,0 +1,15 @@
+[Unit]
+Description=KIOZE edge-biogas MQTT publisher
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/plat-edu-bad-data-mvp/edge-apps/edge-biogas
+ExecStart=/home/pi/plat-edu-bad-data-mvp/edge-apps/edge-biogas/.venv/bin/python src/edge_biogas.py --config config.example.json
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

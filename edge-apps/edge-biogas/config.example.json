@@ -1,0 +1,25 @@
+{
+  "mqtt": {
+    "host": "edubad.zut.edu.pl",
+    "port": 40098,
+    "username": "kioze_edge",
+    "password": "mosquitto_edge2026",
+    "client_id": "edge-biogas-raspi",
+    "keepalive_seconds": 60,
+    "telemetry_topic": "wksir/kioze/biogas/biogas_1/telemetry",
+    "status_topic": "wksir/kioze/biogas/biogas_1/status",
+    "qos": 1,
+    "retain_telemetry": false
+  },
+  "device": {
+    "device_id": "biogas",
+    "device_type": "biogas_plant",
+    "device_model": "raspberry_pi_edge_biogas_v1",
+    "connection_type": "simulated_edge",
+    "location": "site_c"
+  },
+  "reader": {
+    "mode": "simulation",
+    "publish_interval_seconds": 5
+  }
+}
